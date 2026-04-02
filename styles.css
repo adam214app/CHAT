@@ -1,0 +1,401 @@
+:root {
+  --bg: #08131f;
+  --bg-soft: rgba(10, 23, 38, 0.75);
+  --card: rgba(12, 24, 40, 0.88);
+  --card-strong: rgba(18, 34, 56, 0.96);
+  --text: #f2f6fa;
+  --muted: #9eb2c6;
+  --line: rgba(196, 215, 233, 0.12);
+  --accent: #ff8a3d;
+  --accent-strong: #ff6b1a;
+  --mint: #5fd1b9;
+  --danger: #ff5f6d;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 138, 61, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(95, 209, 185, 0.18), transparent 24%),
+    linear-gradient(145deg, #07111a, #0b1c2c 48%, #071923);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient {
+  position: fixed;
+  inset: auto;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.ambient-one {
+  top: -6rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgba(255, 138, 61, 0.52), transparent 68%);
+}
+
+.ambient-two {
+  bottom: -7rem;
+  right: -5rem;
+  background: radial-gradient(circle, rgba(95, 209, 185, 0.42), transparent 66%);
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.hero {
+  min-height: 360px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-mark {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.2rem;
+  background: linear-gradient(135deg, #ffffff, #ffb47d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-chip,
+.status-pill {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero h1,
+.panel-header h2 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.4rem, 4vw, 4.7rem);
+  font-weight: 800;
+}
+
+.hero-copy {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.hero-stats div,
+.info-grid article,
+.participant-card {
+  background: var(--card-strong);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.hero-stats div {
+  padding: 1rem;
+}
+
+.hero-stats strong,
+.info-grid strong {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.hero-stats span,
+.info-grid span,
+.participant-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.control-panel,
+.participants {
+  padding: 1.6rem;
+}
+
+.participants {
+  grid-column: 1 / -1;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.entry-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.entry-form label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.entry-form span {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.entry-form input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+
+.entry-form input:focus {
+  border-color: rgba(255, 138, 61, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.actions,
+.room-controls {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.ghost-btn,
+.toggle-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 18px;
+  padding: 0.9rem 1.05rem;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+
+.primary-btn:hover,
+.ghost-btn:hover,
+.toggle-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled,
+.ghost-btn:disabled,
+.toggle-btn:disabled,
+.danger-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #111;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(255, 107, 26, 0.22);
+}
+
+.ghost-btn,
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.danger-btn {
+  background: rgba(255, 95, 109, 0.14);
+  color: #ffd8dc;
+  border: 1px solid rgba(255, 95, 109, 0.28);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.info-grid article {
+  padding: 1rem;
+}
+
+.status-message {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  min-height: 1.7rem;
+}
+
+.participants-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.participant-card {
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.participant-card::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -26px -22px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 61, 0.22), transparent 68%);
+}
+
+.participant-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.participant-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.participant-state {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(95, 209, 185, 0.12);
+  color: var(--mint);
+}
+
+.participant-state.is-muted {
+  background: rgba(255, 95, 109, 0.14);
+  color: #ffd8dc;
+}
+
+.participant-card.self .participant-name::after {
+  content: " أنت";
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 1.2rem;
+  border-radius: 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    width: min(100% - 1rem, 100%);
+    padding-top: 1rem;
+    gap: 1rem;
+  }
+
+  .hero,
+  .control-panel,
+  .participants {
+    padding: 1.2rem;
+    border-radius: 24px;
+  }
+
+  .hero-stats,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions,
+  .room-controls {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .ghost-btn,
+  .toggle-btn,
+  .danger-btn {
+    width: 100%;
+  }
+}

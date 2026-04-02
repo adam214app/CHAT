@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مجلس | دردشة صوتية مباشرة</title>
+    <meta
+      name="description"
+      content="موقع دردشة صوتي عربي سريع يعمل عبر المتصفح باستخدام WebRTC."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <main class="layout">
+        <section class="hero card">
+          <div class="brand-row">
+            <span class="brand-mark">مجلس</span>
+            <span class="brand-chip">صوت مباشر</span>
+          </div>
+
+          <h1>افتح غرفة صوتية وابدأ الكلام خلال ثوانٍ</h1>
+          <p class="hero-copy">
+            موقع عربي خفيف للدردشة الصوتية الفورية. أنشئ غرفة، شارك الرابط،
+            وادخل مع فريقك أو أصحابك من أي جهاز.
+          </p>
+
+          <div class="hero-stats">
+            <div>
+              <strong>WebRTC</strong>
+              <span>اتصال صوتي مباشر</span>
+            </div>
+            <div>
+              <strong>بدون تسجيل</strong>
+              <span>ادخل باسمك فقط</span>
+            </div>
+            <div>
+              <strong>غرف سريعة</strong>
+              <span>رابط فوري للمشاركة</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-panel card">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">ابدأ الآن</p>
+              <h2>ادخل إلى غرفة صوتية</h2>
+            </div>
+            <div class="status-pill" id="connectionBadge">غير متصل</div>
+          </div>
+
+          <form id="entryForm" class="entry-form">
+            <label>
+              <span>اسمك</span>
+              <input
+                id="displayName"
+                name="displayName"
+                type="text"
+                maxlength="24"
+                placeholder="مثال: أحمد"
+                required
+              />
+            </label>
+
+            <label>
+              <span>رمز الغرفة</span>
+              <input
+                id="roomCode"
+                name="roomCode"
+                type="text"
+                maxlength="10"
+                placeholder="اتركه فارغًا لإنشاء غرفة جديدة"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="primary-btn" id="joinButton">
+                دخول أو إنشاء غرفة
+              </button>
+              <button type="button" class="ghost-btn" id="copyInviteButton" disabled>
+                نسخ رابط الدعوة
+              </button>
+            </div>
+          </form>
+
+          <div class="info-grid">
+            <article>
+              <span>الغرفة الحالية</span>
+              <strong id="activeRoomCode">-</strong>
+            </article>
+            <article>
+              <span>عدد الموجودين</span>
+              <strong id="participantCount">0</strong>
+            </article>
+          </div>
+
+          <div class="room-controls">
+            <button type="button" class="toggle-btn" id="muteButton" disabled>
+              كتم الميكروفون
+            </button>
+            <button type="button" class="danger-btn" id="leaveButton" disabled>
+              مغادرة الغرفة
+            </button>
+          </div>
+
+          <p id="statusMessage" class="status-message">
+            أدخل اسمك ثم أنشئ غرفة جديدة أو اكتب رمز غرفة موجودة.
+          </p>
+        </section>
+
+        <section class="participants card">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">المشاركون</p>
+              <h2>من الموجود داخل الغرفة؟</h2>
+            </div>
+          </div>
+
+          <div id="participantsList" class="participants-list">
+            <div class="empty-state">
+              لا يوجد أحد هنا بعد. عند دخولك ستظهر قائمتك الصوتية هنا.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
